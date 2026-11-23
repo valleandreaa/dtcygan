@@ -1,0 +1,11 @@
+repository: https://github.com/ruoqi-liu/T4.git
+commit: bf2b2b4235921ffc0ab30c85bf0064fdb9160aaf
+directory: external/T4
+follow_up_steps: 3
+required_files:
+  - run.sh
+  - model/pre_train.py
+  - model/main.py
+  - data/header.pkl
+  - data/mimic3.pkl
+  - data/amsterdamdb.pkl

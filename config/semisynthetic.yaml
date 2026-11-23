@@ -1,0 +1,232 @@
+experiment: semisynthetic
+paper_output: output/paper/semisynthetic
+data_seed: 42
+split_seed: 62042
+split:
+  source_train_fraction: 0.70
+  source_validation_fraction: 0.10
+  export_train_fraction: 0.70
+  export_validation_fraction: 0.15
+export_defaults:
+  timesteps: 8
+  seed: 42
+  split_seed: 62042
+  batch_size: 32
+training_seed: 101
+timesteps: 16
+baseline_end: 8
+evaluation_start: 9
+evaluation_end: 15
+cohort_build:
+  count_tolerance_fraction: 0.05
+  chunksize: 250000
+cohort_reconstruction:
+  mimic_code_commit: 303d26c623dcc9c49cc0f204468d4acc2f063797
+  paper_patient_count: 10840
+  paper_timesteps: 16
+  paper_hours_per_timestep: 3.0
+  cohort_rules:
+    minimum_age_years: 18.0
+    minimum_icu_hours: 9.0
+    maximum_icu_hours: 480.0
+    age_redaction_threshold_years: 89
+    age_redaction_value_years: 90.0
+    sofa_baseline_lookback_hours: 6
+    minimum_sofa_increase: 2
+    sofa_event_before_suspicion_hours: 24
+    sofa_event_after_suspicion_hours: 12
+  paper_antibiotics:
+    - cefazolin
+    - cefepime
+    - ceftazidime
+    - ciprofloxacin
+    - clindamycin
+    - erythromycin
+    - gentamicin
+    - levofloxacin
+    - metronidazole
+    - moxifloxacin
+    - piperacillin
+    - rifampin
+    - tobramycin
+    - vancomycin
+    - amikacin
+    - ampicillin
+    - azithromycin
+    - aztreonam
+  raw_tables:
+    - ADMISSIONS
+    - CHARTEVENTS
+    - ICUSTAYS
+    - INPUTEVENTS_CV
+    - INPUTEVENTS_MV
+    - LABEVENTS
+    - MICROBIOLOGYEVENTS
+    - NOTEEVENTS
+    - OUTPUTEVENTS
+    - PATIENTS
+    - PRESCRIPTIONS
+    - PROCEDUREEVENTS_MV
+  concept_files:
+    - echo_data.sql
+    - durations/weight_durations.sql
+    - demographics/icustay_times.sql
+    - demographics/icustay_hours.sql
+    - durations/dobutamine_dose.sql
+    - durations/dopamine_dose.sql
+    - durations/epinephrine_dose.sql
+    - durations/norepinephrine_dose.sql
+    - durations/ventilation_classification.sql
+    - durations/ventilation_durations.sql
+    - pivot/pivoted_bg.sql
+    - pivot/pivoted_gcs.sql
+    - pivot/pivoted_lab.sql
+    - pivot/pivoted_uo.sql
+    - pivot/pivoted_bg_art.sql
+    - pivot/pivoted_sofa.sql
+    - treatment/abx_prescriptions_list.sql
+    - treatment/suspicion_of_infection.sql
+mimic_data:
+  lab_item_to_feature:
+    50868: anion_gap
+    50882: bicarbonate
+    50885: bilirubin
+    50912: creatinine
+    50902: chloride
+    50809: glucose
+    50931: glucose
+    50810: hematocrit
+    51221: hematocrit
+    50811: hemoglobin
+    51222: hemoglobin
+    50813: lactate
+    51265: platelet
+    50822: potassium
+    50971: potassium
+    51274: pt
+    50824: sodium
+    50983: sodium
+    51006: bun
+    51300: wbc
+    51301: wbc
+  chart_item_to_feature:
+    211: heart_rate
+    220045: heart_rate
+    51: systolic_bp
+    442: systolic_bp
+    455: systolic_bp
+    6701: systolic_bp
+    220050: systolic_bp
+    220179: systolic_bp
+    224167: systolic_bp
+    227243: systolic_bp
+    8368: diastolic_bp
+    8440: diastolic_bp
+    8441: diastolic_bp
+    8555: diastolic_bp
+    220051: diastolic_bp
+    220180: diastolic_bp
+    224643: diastolic_bp
+    227242: diastolic_bp
+    52: mean_bp
+    443: mean_bp
+    456: mean_bp
+    6072: mean_bp
+    6702: mean_bp
+    220052: mean_bp
+    220181: mean_bp
+    225312: mean_bp
+    615: respiratory_rate
+    618: respiratory_rate
+    220210: respiratory_rate
+    224688: respiratory_rate
+    224689: respiratory_rate
+    224690: respiratory_rate
+    676: temperature
+    677: temperature
+    678: temperature
+    679: temperature
+    223761: temperature
+    223762: temperature
+    646: spo2
+    220277: spo2
+    226253: spo2
+  temperature_f_item_ids: [678, 679, 223761]
+  weight_kg_item_ids: [762, 763, 3580, 3693, 224639, 226512]
+  weight_lb_item_ids: [3581, 226531]
+  weight_oz_item_ids: [3582]
+  height_in_item_ids: [920, 1394, 3485, 3486, 4187, 4188, 226707]
+  height_cm_item_ids: [226730]
+  valid_ranges:
+    anion_gap: [0.0, 100.0]
+    bicarbonate: [0.0, 80.0]
+    bilirubin: [0.0, 100.0]
+    creatinine: [0.0, 50.0]
+    chloride: [50.0, 200.0]
+    glucose: [1.0, 2000.0]
+    hematocrit: [1.0, 80.0]
+    hemoglobin: [1.0, 30.0]
+    lactate: [0.0, 50.0]
+    platelet: [1.0, 2000.0]
+    potassium: [1.0, 15.0]
+    pt: [5.0, 150.0]
+    sodium: [80.0, 220.0]
+    bun: [0.0, 300.0]
+    wbc: [0.01, 500.0]
+    heart_rate: [1.0, 300.0]
+    systolic_bp: [1.0, 300.0]
+    diastolic_bp: [1.0, 200.0]
+    mean_bp: [1.0, 250.0]
+    respiratory_rate: [1.0, 120.0]
+    temperature: [25.0, 45.0]
+    spo2: [1.0, 100.0]
+  required_files:
+    - PATIENTS.csv
+    - ADMISSIONS.csv
+    - ICUSTAYS.csv
+    - LABEVENTS.csv
+    - CHARTEVENTS.csv
+
+training:
+  epochs: 100
+  batch_size: 32
+  generator_lr: 0.00004
+  discriminator_lr: 0.00005
+  beta1: 0.5
+  beta2: 0.999
+  cycle_weight: 20.0
+  identity_weight: 30.0
+  factual_weight: 10.0
+  condition_weight: 5.0
+  generator_hidden: 256
+  discriminator_hidden: 128
+  layers: 3
+  missingness_indicators: true
+
+weighting:
+  method: stabilized_time_local_iptw
+  probability_clip: 0.01
+  lower_quantile: 0.01
+  upper_quantile: 0.99
+
+features:
+  static: [agegroup, heightgroup, weightgroup, gender]
+  clinical: [anion_gap, bicarbonate, bilirubin, creatinine, chloride, glucose,
+    hematocrit, hemoglobin, lactate, platelet, potassium, pt, sodium, bun, wbc,
+    heart_rate, systolic_bp, diastolic_bp, mean_bp, respiratory_rate,
+    temperature, spo2, agegroup, heightgroup, weightgroup, gender]
+  treatment: [temporal_treatment, outcome_factual]
+g_computation:
+  estimators: 120
+  min_samples_leaf: 5
+  n_jobs: -1
+  history_mode: baseline
+
+ablations:
+  full: {}
+  no_cycle: {cycle_weight: 0.0}
+  no_identity: {identity_weight: 0.0}
+  no_recurrent: {architecture: temporal_mlp}
+  no_treatment_prediction:
+    treatment_prediction: false
+    condition_weight: 0.0
